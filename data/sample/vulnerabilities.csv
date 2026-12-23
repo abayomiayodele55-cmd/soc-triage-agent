@@ -1,0 +1,4 @@
+ip,cve,severity,title,status
+10.0.1.10,CVE-2021-41773,5,Apache HTTP Server path traversal,open
+10.0.1.5,CVE-2023-48795,3,SSH Terrapin prefix truncation,open
+10.0.4.40,CVE-2021-44228,5,Apache Log4j remote code execution,fixed

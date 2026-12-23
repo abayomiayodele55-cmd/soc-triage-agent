@@ -1,0 +1,29 @@
+# Detection thresholds. Tune these for each environment.
+
+[network]
+# Approved scanners (for example a Nessus or Qualys appliance). Their scan and
+# IDS hits are moved to a "suppressed" list that still appears in the report.
+authorized_scanners = ["10.0.9.5"]
+
+[brute_force]
+failures = 10          # failed logins by one source against one account
+window_minutes = 10
+
+[password_spray]
+distinct_users = 8     # accounts tried by one source
+window_minutes = 30
+
+[login_after_failures]
+prior_failures = 5     # failures from the source before the login that worked
+window_minutes = 60
+
+[port_scan]
+distinct_targets = 15  # host and port pairs touched by one source
+window_minutes = 5
+
+[ids_alert]
+max_priority = 2       # Snort priority: 1 is the most severe
+
+[large_outbound]
+megabytes = 500        # one internal host to one external address
+window_minutes = 60

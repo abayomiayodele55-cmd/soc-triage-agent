@@ -1,0 +1,7 @@
+hostname,ip,criticality,owner,description
+web01,10.0.1.10,high,Web Team,Public web server
+db01,10.0.2.20,high,Data Team,Customer database
+vpn01,10.0.1.5,medium,Network Team,Remote access gateway
+backup01,10.0.3.30,medium,IT Operations,Backup server
+dev01,10.0.4.40,low,Engineering,Development sandbox
+scanner01,10.0.9.5,medium,Security Team,Approved vulnerability scanner

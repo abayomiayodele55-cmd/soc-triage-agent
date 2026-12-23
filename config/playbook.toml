@@ -1,0 +1,74 @@
+# What each detection means: likelihood, ATT&CK technique, related controls and
+# the response actions an analyst may approve. The agent can only recommend
+# actions listed in [actions].
+
+[detections.brute_force]
+title = "Password guessing against one account"
+probability = "medium"
+attack = ["T1110.001 Password Guessing"]
+nist = ["AC-7 Unsuccessful Logon Attempts", "SI-4 System Monitoring"]
+iso = ["A.8.5 Secure authentication", "A.8.16 Monitoring activities"]
+actions = ["block_source_ip", "review_account_lockout"]
+
+[detections.password_spray]
+title = "Password spraying across many accounts"
+probability = "medium"
+attack = ["T1110.003 Password Spraying"]
+nist = ["AC-7 Unsuccessful Logon Attempts", "IA-2 Identification and Authentication"]
+iso = ["A.8.5 Secure authentication", "A.8.16 Monitoring activities"]
+actions = ["block_source_ip", "review_account_lockout", "enforce_mfa"]
+
+[detections.login_after_failures]
+title = "Successful login after repeated failures"
+probability = "high"
+compromise = true
+attack = ["T1110 Brute Force", "T1078 Valid Accounts"]
+nist = ["AC-2 Account Management", "IA-5 Authenticator Management", "IR-4 Incident Handling"]
+iso = ["A.5.26 Response to information security incidents", "A.8.5 Secure authentication"]
+actions = ["disable_account", "isolate_host", "preserve_evidence", "block_source_ip", "enforce_mfa"]
+
+[detections.port_scan]
+title = "Network or port scan"
+probability = "low"
+attack = ["T1046 Network Service Discovery"]
+nist = ["SC-7 Boundary Protection", "SI-4 System Monitoring"]
+iso = ["A.8.20 Networks security", "A.8.16 Monitoring activities"]
+actions = ["block_source_ip", "review_firewall_rules"]
+
+[detections.ids_alert]
+title = "Intrusion detection alert"
+probability = "medium"
+attack = []
+nist = ["SI-4 System Monitoring", "SC-7 Boundary Protection"]
+iso = ["A.8.16 Monitoring activities", "A.8.20 Networks security"]
+actions = ["block_source_ip", "review_firewall_rules"]
+
+[detections.exploit_on_vulnerable_host]
+title = "Exploit attempt against a host with that open vulnerability"
+probability = "high"
+compromise = true
+attack = ["T1190 Exploit Public-Facing Application"]
+nist = ["SI-2 Flaw Remediation", "RA-5 Vulnerability Monitoring and Scanning", "IR-4 Incident Handling"]
+iso = ["A.8.8 Management of technical vulnerabilities", "A.5.26 Response to information security incidents"]
+actions = ["isolate_host", "preserve_evidence", "patch_vulnerability", "block_source_ip"]
+
+[detections.large_outbound]
+title = "Unusually large outbound transfer"
+probability = "medium"
+attack = ["T1048 Exfiltration Over Alternative Protocol"]
+nist = ["SC-7 Boundary Protection", "AC-4 Information Flow Enforcement"]
+iso = ["A.8.12 Data leakage prevention", "A.8.16 Monitoring activities"]
+actions = ["confirm_with_owner", "block_destination_ip", "preserve_evidence"]
+
+# Listed in the order an analyst should consider them.
+[actions]
+preserve_evidence = "Preserve logs, memory and disk before making changes"
+isolate_host = "Isolate the affected host from the network"
+disable_account = "Disable the affected account and reset its credentials"
+block_source_ip = "Block the source address at the perimeter firewall"
+block_destination_ip = "Block outbound traffic to the destination address"
+patch_vulnerability = "Patch the vulnerability or apply a compensating control"
+confirm_with_owner = "Confirm with the asset owner whether the activity was expected"
+enforce_mfa = "Require multi-factor authentication for remote access"
+review_account_lockout = "Review account lockout and login rate limits"
+review_firewall_rules = "Review firewall rules for unneeded exposure"

@@ -1,0 +1,6 @@
+03/02/26-02:12:00.000000  [**] [1:2034124:1] WEB-ATTACK Apache path traversal attempt (CVE-2021-41773) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 203.0.113.45:51020 -> 10.0.1.10:80
+03/02/26-02:12:20.000000  [**] [1:2034124:1] WEB-ATTACK Apache path traversal attempt (CVE-2021-41773) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 203.0.113.45:51120 -> 10.0.1.10:80
+03/02/26-02:12:40.000000  [**] [1:2034124:1] WEB-ATTACK Apache path traversal attempt (CVE-2021-41773) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 203.0.113.45:51220 -> 10.0.1.10:80
+03/02/26-09:00:00.000000  [**] [1:408:1] ICMP echo reply [**] [Classification: Misc activity] [Priority: 3] {TCP} 192.0.2.8:0 -> 10.0.1.10:0
+03/02/26-14:00:00.000000  [**] [1:2034647:1] EXPLOIT Log4j JNDI lookup (CVE-2021-44228) [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 203.0.113.99:40100 -> 10.0.4.40:8080
+03/02/26-20:00:30.000000  [**] [1:1421:1] SCAN SNMP agent probe [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 10.0.9.5:40000 -> 10.0.2.20:161
